@@ -1,6 +1,6 @@
 {
   "name": "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A source code library with QEMU Cortex-M devices for µOS++ IIIe",
   "keywords": [
     "xpack",
