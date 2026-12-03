@@ -13,12 +13,15 @@
         "include"
       ],
       "sourceFiles": [
-        "src/system-cortexm.c", "src/initialize-hardware.c",
-            "src/vectors-cortexm.c", "src/exception-handlers.cpp"
+        "src/system-cortexm.c",
+        "src/initialize-hardware.c",
+        "src/vectors-cortexm.c",
+        "src/exception-handlers.cpp"
       ],
       "$comment": "Clarify how to use the device definition, known in the platform",
       "dependencies": [
-        "micro-os-plus.architecture"
+        "micro-os-plus.architecture",
+        "xpack-3rd-party.arm-cmsis-core"
       ],
       "implementedInterfaces": [
         "micro-os-plus.device"

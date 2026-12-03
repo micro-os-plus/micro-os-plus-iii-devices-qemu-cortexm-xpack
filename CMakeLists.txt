@@ -74,7 +74,7 @@ target_sources (
 
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortexm-interface
-  INTERFACE "micro-os-plus::architecture"
+  INTERFACE "micro-os-plus::architecture" "xpack-3rd-party::arm-cmsis-core"
 )
 
 if (COMMAND xpack_display_target_lists)
