@@ -14,7 +14,7 @@ npm-packages-helper/templates/common/CLAUDE-liquid.md.
 
 ## Project Overview
 
-This is the **µOS++ IIIe XXX** project, part of
+This is the **µOS++ IIIe QEMU Cortex-M Devices** project, part of
 µOS++.
 
 ## General

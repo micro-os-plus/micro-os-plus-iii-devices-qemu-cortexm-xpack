@@ -1,7 +1,7 @@
 {
-  "descriptiveName": "µOS++ IIIe XXX",
-  "permalinkName": "micro-os-plus-iii-XXX",
-  "preferredName": "µOS++ IIIe XXX",
+  "descriptiveName": "µOS++ IIIe QEMU Cortex-M Devices",
+  "permalinkName": "micro-os-plus-iii-devices-qemu-cortexm",
+  "preferredName": "µOS++ IIIe QEMU Cortex-M Devices",
   "githubActionsNodeVersions": [
     "24"
   ],
@@ -16,6 +16,5 @@
     "0.23.2"
   ],
   "skipCiTests": true,
-  "skipMeson": true,
-  "useSelfHostedRunners": false
+  "skipMeson": true
 }

@@ -1,4 +1,4 @@
-# Agent Skills — µOS++ IIIe XXX
+# Agent Skills — µOS++ IIIe QEMU Cortex-M Devices
 
 <!--
 DO NOT EDIT!

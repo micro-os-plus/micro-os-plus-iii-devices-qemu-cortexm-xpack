@@ -1,7 +1,7 @@
 {
-  "name": "@micro-os-plus/micro-test-plus-iii-XXX",
+  "name": "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm",
   "version": "0.1.0",
-  "description": "A source code library with XXX",
+  "description": "A source code library with QEMU Cortex-M devices for µOS++ IIIe",
   "keywords": [
     "xpack",
     "micro-os-plus",
@@ -15,11 +15,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/micro-os-plus/micro-test-plus-iii-XXX-xpack.git"
+    "url": "git+https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack.git"
   },
-  "homepage": "https://github.com/micro-os-plus/micro-test-plus-iii-XXX-xpack#readme",
+  "homepage": "https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#readme",
   "bugs": {
-    "url": "https://github.com/micro-os-plus/micro-test-plus-iii-XXX-xpack/issues"
+    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/issues"
   },
   "$dependenciesUrls": {
     "del-cli": "https://www.npmjs.com/package/del-cli",
@@ -41,7 +41,7 @@
     "prettier": "^3.9.10"
   },
   "scripts": {
-    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
+    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus-iii",
     "npm-install": "npm install",
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",

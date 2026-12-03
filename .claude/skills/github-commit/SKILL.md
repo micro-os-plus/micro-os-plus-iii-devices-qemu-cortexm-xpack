@@ -1,6 +1,6 @@
 ---
 name: github-commit
-description: 'Prepare and create a git commit in the µOS++ IIIe XXX repository (micro-os-plus/micro-test-plus-iii-XXX-xpack), following the project''s commit message conventions, and add the closing comment to the GitHub issue it fixes. Use when the user asks to "commit", "make a commit", "commit the fix", or to write a commit message for the current changes.'
+description: 'Prepare and create a git commit in the µOS++ IIIe QEMU Cortex-M Devices repository (micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack), following the project''s commit message conventions, and add the closing comment to the GitHub issue it fixes. Use when the user asks to "commit", "make a commit", "commit the fix", or to write a commit message for the current changes.'
 argument-hint: 'Optional: the GitHub issue number (#N), and whether the commit completes the issue'
 ---
 
@@ -12,7 +12,7 @@ in .github/skills/github-commit/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Commit — µOS++ IIIe XXX
+# Commit — µOS++ IIIe QEMU Cortex-M Devices
 
 ## When to Use
 
@@ -243,7 +243,7 @@ after the commit is pushed (GitHub links a hash only then, and an amend
 or a rebase changes it):
 
 ```sh
-gh issue comment <N> --repo micro-os-plus/micro-test-plus-iii-XXX-xpack \
+gh issue comment <N> --repo micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack \
   --body-file <scratchpad>/issue-comment.md
 ```
 

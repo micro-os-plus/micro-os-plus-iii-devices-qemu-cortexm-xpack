@@ -1,4 +1,4 @@
-# Defaults of the Project Facts — µOS++ IIIe XXX
+# Defaults of the Project Facts — µOS++ IIIe QEMU Cortex-M Devices
 
 <!--
 DO NOT EDIT! Automatically generated from template file:

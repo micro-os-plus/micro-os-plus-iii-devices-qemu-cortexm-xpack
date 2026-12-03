@@ -1,4 +1,4 @@
-# Project Facts for the Skills — µOS++ IIIe XXX
+# Project Facts for the Skills — µOS++ IIIe QEMU Cortex-M Devices
 
 This file is owned by the project; it was created once from the
 template `npm-packages-helper/templates/first-time/.claude/skills/project-liquid.md`, and it is never regenerated.

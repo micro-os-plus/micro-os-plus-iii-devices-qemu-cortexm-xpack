@@ -1,18 +1,18 @@
 ---
 name: doxygen-review
-description: 'Verify and fix the Doxygen documentation comments of the C++ sources in the µOS++ IIIe XXX project, checking both completeness (@brief/@details on every entity) and accuracy (the text matches what the code actually does). Use when the user asks to "verify", "review", "update", "check", or "fix" the Doxygen comments or the API documentation, or to bring the documentation in line with the project rules.'
+description: 'Verify and fix the Doxygen documentation comments of the C++ sources in the µOS++ IIIe QEMU Cortex-M Devices project, checking both completeness (@brief/@details on every entity) and accuracy (the text matches what the code actually does). Use when the user asks to "verify", "review", "update", "check", or "fix" the Doxygen comments or the API documentation, or to bring the documentation in line with the project rules.'
 argument-hint: 'Optional: file or folder to review; defaults to include/ and src/'
 ---
 
 <!--
 DO NOT EDIT! Automatically generated from template file:
-npm-packages-helper/templates/common/.github/skills/_micro-os-plus/doxygen-review/SKILL-liquid.md;
+npm-packages-helper/templates/common/.github/skills/_micro-os-plus-iii/doxygen-review/SKILL-liquid.md;
 put the project rules in .github/skills/project.md (all the skills) or
 in .github/skills/doxygen-review/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Doxygen Review — µOS++ IIIe XXX
+# Doxygen Review — µOS++ IIIe QEMU Cortex-M Devices
 
 ## When to Use
 

@@ -1,18 +1,18 @@
 ---
 name: xcdl
-description: 'How xcdl-package.jsonc is used in the µOS++ IIIe XXX project: which of their properties affect the generated CMakeLists.txt and meson.build files, and why a commented-out defaultDefine does not mean that a macro is disabled. Use when the user asks about xcdl or xcdl-package.jsonc, or when adding, removing, or renaming a source file, a public include folder, a compiler or linker option, or a dependency, or when a macro documented in xcdl-package.jsonc is discussed.'
+description: 'How xcdl-package.jsonc is used in the µOS++ IIIe QEMU Cortex-M Devices project: which of their properties affect the generated CMakeLists.txt and meson.build files, and why a commented-out defaultDefine does not mean that a macro is disabled. Use when the user asks about xcdl or xcdl-package.jsonc, or when adding, removing, or renaming a source file, a public include folder, a compiler or linker option, or a dependency, or when a macro documented in xcdl-package.jsonc is discussed.'
 argument-hint: 'Optional: the change to make to xcdl-package.jsonc, or the property or macro in question'
 ---
 
 <!--
 DO NOT EDIT! Automatically generated from template file:
-npm-packages-helper/templates/common/.github/skills/_micro-os-plus/xcdl/SKILL-liquid.md;
+npm-packages-helper/templates/common/.github/skills/_micro-os-plus-iii/xcdl/SKILL-liquid.md;
 put the project rules in .github/skills/project.md (all the skills) or
 in .github/skills/xcdl/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# xcdl — µOS++ IIIe XXX
+# xcdl — µOS++ IIIe QEMU Cortex-M Devices
 
 ## When to Use
 

@@ -1,18 +1,18 @@
 ---
 name: code-review
-description: 'Perform a thorough, uncompromising code review of the C++ sources, headers, and documentation of the µOS++ IIIe XXX project (a path, a set of commits, or the whole repository): style, naming, documentation, conditional compilation, modern C++, correctness, and tests. Report the problems found in a new numbered report, each with a permanent number. Use when the user asks for a "code review", to "review the code", to "review changes", or to check a file, folder, or pull request for style, naming, documentation, and correctness issues.'
+description: 'Perform a thorough, uncompromising code review of the C++ sources, headers, and documentation of the µOS++ IIIe QEMU Cortex-M Devices project (a path, a set of commits, or the whole repository): style, naming, documentation, conditional compilation, modern C++, correctness, and tests. Report the problems found in a new numbered report, each with a permanent number. Use when the user asks for a "code review", to "review the code", to "review changes", or to check a file, folder, or pull request for style, naming, documentation, and correctness issues.'
 argument-hint: 'Optional: path, folder, or commit range to review; defaults to include/, src/, and tests/'
 ---
 
 <!--
 DO NOT EDIT! Automatically generated from template file:
-npm-packages-helper/templates/common/.github/skills/_micro-os-plus/code-review/SKILL-liquid.md;
+npm-packages-helper/templates/common/.github/skills/_micro-os-plus-iii/code-review/SKILL-liquid.md;
 put the project rules in .github/skills/project.md (all the skills) or
 in .github/skills/code-review/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Code Review — µOS++ IIIe XXX
+# Code Review — µOS++ IIIe QEMU Cortex-M Devices
 
 ## When to Use
 

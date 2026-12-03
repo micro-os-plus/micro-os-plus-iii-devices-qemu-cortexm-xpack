@@ -1,4 +1,4 @@
-# Project Rules — µOS++ IIIe XXX
+# Project Rules — µOS++ IIIe QEMU Cortex-M
 
 This file is owned by the project; it was created from the template
 `npm-packages-helper/templates/first-time/.claude/project-liquid.md`

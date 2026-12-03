@@ -1,4 +1,4 @@
-# Rules Shared by the Review Skills — µOS++ IIIe XXX
+# Rules Shared by the Review Skills — µOS++ IIIe QEMU Cortex-M Devices
 
 <!--
 DO NOT EDIT! Automatically generated from template file:
