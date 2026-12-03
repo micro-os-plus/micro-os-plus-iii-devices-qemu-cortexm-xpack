@@ -1,13 +1,13 @@
-[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/micro-os-plus-iii-XXX)](https://github.com/micro-os-plus/micro-os-plus-iii-XXX/blob/xpack/package.json)
-[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-XXX)](https://github.com/micro-os-plus/micro-os-plus-iii-XXX/tags/)
-[![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-XXX)](https://github.com/micro-os-plus/micro-os-plus-iii-XXX/blob/xpack/LICENSE)
+[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/blob/xpack/package.json)
+[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/tags/)
+[![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/blob/xpack/LICENSE)
 
-# A source code library with XXX ... (an xpm/npm package)
+# A source code library with QEMU Cortex-M support for µOS++ IIIe (an xpm/npm package)
 
-This project provides the source code for ...
+This project provides the support code for Cortex-M devices emulated by QEMU, like startup code, linker scripts, etc.
 
 The open-source project is hosted on GitHub as
-[micro-os-plus/micro-os-plus-iii-XXX](https://github.com/micro-os-plus/micro-os-plus-iii-XXX).
+[micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack).
 
 ## Maintainer info
 
@@ -60,9 +60,9 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/micro-os-plus-iii-XXX#v0.1.0 --save-dev --copy
+xpm install github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v0.1.0 --save-dev --copy
 
-ls -l xpacks/@micro-os-plus/micro-os-plus-iii-XXX
+ls -l xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack
 ```
 
 Note: On Windows use `dir` and back-slashes.
@@ -90,8 +90,8 @@ cd my-project
 git init # Unless already a Git project
 mkdir -p xpacks
 
-git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-XXX.git \
-  xpacks/@micro-os-plus/micro-os-plus-iii-XXX
+git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack.git \
+  xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack
 ```
 
 ## Branches
@@ -115,8 +115,8 @@ The ...
 
 ### Status
 
-The **micro-os-plus-iii-XXX** source library is fully functional
-and is used in ...
+The **micro-os-plus-iii-devices-qemu-cortexm-xpack** source library is fully functional
+and is used when building tests for µOS++ IIIe.
 
 ### Build & integration info
 
@@ -157,12 +157,12 @@ The source files to be added to the build are in the src subfolders:
 
 #### CMake
 
-To integrate the **micro-os-plus-iii-XXX** source library
+To integrate the **micro-os-plus-iii-devices-qemu-cortexm-xpack** source library
 into a CMake application,
 add the test folders to the build:
 
 ```cmake
-add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-XXX")
+add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack")
 ```
 
 The result is an interface library that can be added as an application

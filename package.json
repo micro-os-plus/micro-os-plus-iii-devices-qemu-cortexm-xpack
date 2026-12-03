@@ -17,7 +17,7 @@
     "type": "git",
     "url": "git+https://github.com/micro-os-plus/micro-test-plus-iii-XXX-xpack.git"
   },
-  "homepage": "https://micro-os-plus.github.io/micro-test-plus-iii-XXX-xpack/",
+  "homepage": "https://github.com/micro-os-plus/micro-test-plus-iii-XXX-xpack#readme",
   "bugs": {
     "url": "https://github.com/micro-os-plus/micro-test-plus-iii-XXX-xpack/issues"
   },
@@ -65,7 +65,7 @@
       "clang-format": "node maintenance/scripts/clang-format.mjs",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs xcdl-package.json*",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\"",
       "prettier": "prettier maintenance/scripts tests/scripts --write --config maintenance/config/.prettierrc.json --ignore-path maintenance/config/.prettierignore"
     }
   },
