@@ -1,0 +1,33 @@
+{
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2022-2026 Liviu Ionescu. All rights reserved.",
+  "description": "Top QEMU Cortex-M components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm",
+      "display": "QEMU Cortex-M devices",
+      "description": "The QEMU Cortex-M devices definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/system-cortexm.c", "src/initialize-hardware.c",
+            "src/vectors-cortexm.c", "src/exception-handlers.cpp"
+      ],
+      "$comment": "Clarify how to use the device definition, known in the platform",
+      "dependencies": [
+        "micro-os-plus.architecture"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.device"
+      ],
+      "generatedFile": {
+        "type": "c-header",
+        "filePath": "{{buildFolderPath}}/generated/include/micro-os-plus/device-defines.h"
+      }
+      // "defaultDefine": "MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM_ENABLED",
+    }
+  ]
+}
