@@ -63,7 +63,11 @@
     },
     "actions": {
       "xpm-install": "xpm install",
-      "xpm-link": "xpm link"
+      "xpm-link": "xpm link",
+      "clang-format": "node maintenance/scripts/clang-format.mjs",
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\""
     }
   },
   "engines": {
