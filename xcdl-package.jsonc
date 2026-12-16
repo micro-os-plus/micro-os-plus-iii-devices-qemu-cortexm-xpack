@@ -20,8 +20,8 @@
       ],
       "$comment": "Clarify how to use the device definition, known in the platform",
       "dependencies": [
-        "micro-os-plus.architecture",
-        "xpack-3rd-party.arm-cmsis-core"
+        "micro-os-plus.iii.architecture.cortexm",
+        "xpack-3rd-party.arm-cmsis-core-cortex-m"
       ],
       "implementedInterfaces": [
         "micro-os-plus.device"

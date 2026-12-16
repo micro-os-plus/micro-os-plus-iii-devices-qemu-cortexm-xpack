@@ -25,14 +25,6 @@
 
 # -----------------------------------------------------------------------------
 
-# https://cmake.org/cmake/help/v3.20/
-cmake_minimum_required (VERSION 3.20)
-project (
-  micro-os-plus-micro-os-plus-iii-devices-qemu-cortexm
-  DESCRIPTION "A source code library with QEMU Cortex-M devices for µOS++ IIIe"
-  LANGUAGES C CXX ASM
-)
-
 # To access the optional functions, include the
 # `cmake/micro-os-plus-build-helper.cmake` file from the
 # `@micro-os-plus/build-helper` package.
@@ -49,35 +41,82 @@ endif ()
 
 # -----------------------------------------------------------------------------
 
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (
+    FATAL_ERROR
+      "micro-os-plus-micro-os-plus-iii-devices-qemu-cortexm requires CMake 3.20 or later;"
+      "found ${CMAKE_VERSION}"
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+
+# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Interface libraries are the main targets, which consumers (like embedded
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
 
-# The QEMU Cortex-M devices definitions.
-
-# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
 # properties up to targets that link against it; PUBLIC does both.
+
+# -----------------------------------------------------------------------------
+
+# The QEMU Cortex-M devices definitions.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
 add_library (
-  micro-os-plus-iii-device-qemu-cortexm-interface INTERFACE EXCLUDE_FROM_ALL
+  micro-os-plus-iii-device-qemu-cortexm-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
 )
 
 target_include_directories (
-  micro-os-plus-iii-device-qemu-cortexm-interface INTERFACE "include"
+  micro-os-plus-iii-device-qemu-cortexm-public-interface INTERFACE "include"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-public-interface
+  INTERFACE "micro-os-plus-iii-architecture-cortexm-public-interface"
+            "xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface"
+)
+
+# The private part.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
 )
 
 target_sources (
-  micro-os-plus-iii-device-qemu-cortexm-interface
+  micro-os-plus-iii-device-qemu-cortexm-private-interface
   INTERFACE "src/system-cortexm.c" "src/initialize-hardware.c"
             "src/vectors-cortexm.c" "src/exception-handlers.cpp"
 )
 
+# The full interface library.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortexm-interface
-  INTERFACE "micro-os-plus::architecture" "xpack-3rd-party::arm-cmsis-core"
+  INTERFACE micro-os-plus-iii-device-qemu-cortexm-public-interface
+            micro-os-plus-iii-device-qemu-cortexm-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-interface
+  INTERFACE "micro-os-plus::iii-architecture-cortexm"
+            "xpack-3rd-party::arm-cmsis-core-cortex-m"
 )
 
 if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-private-interface
+  )
   xpack_display_target_lists (micro-os-plus-iii-device-qemu-cortexm-interface)
 endif ()
 
