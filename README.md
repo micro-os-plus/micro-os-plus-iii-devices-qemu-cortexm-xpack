@@ -60,9 +60,9 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v0.1.0 --save-dev --copy
+xpm install github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v2.0.0 --save-dev --copy
 
-ls -l xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack
+ls -l xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm
 ```
 
 Note: On Windows use `dir` and back-slashes.
@@ -91,7 +91,7 @@ git init # Unless already a Git project
 mkdir -p xpacks
 
 git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack.git \
-  xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack
+  xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm
 ```
 
 ## Branches
@@ -111,11 +111,21 @@ into `xpack`.
 
 ### Overview
 
-The ...
+The package provides the startup code, the interrupt vectors, the
+exception handlers, and the linker scripts of the Cortex-M devices
+emulated by QEMU (Cortex-M0, M0+, M3, M4, M7, and M33).
+
+### Upgrading from 1.x
+
+Version 2.0.0 depends on the CMake targets
+`micro-os-plus::iii-architecture-cortexm` (the Cortex-M port 2.0.0) and
+`xpack-3rd-party::arm-cmsis-core-cortex-m`, which the project must
+provide. The `micro-os-plus::iii-device-qemu-cortexm` target of this
+package is unchanged.
 
 ### Status
 
-The **micro-os-plus-iii-devices-qemu-cortexm-xpack** source library is fully functional
+The **micro-os-plus-iii-devices-qemu-cortexm** source library is fully functional
 and is used when building tests for µOS++ IIIe.
 
 ### Build & integration info
@@ -139,30 +149,53 @@ The following folders should be passed to the compiler during the build:
 
 #### Source files
 
-The source files to be added to the build are in the src subfolders:
+The source files to be added to the build are:
 
-- `src/main.cpp`
+- `src/exception-handlers.cpp`
+- `src/initialize-hardware.c`
+- `src/system-cortexm.c`
+- `src/vectors-cortexm.c`
 
 #### Preprocessor definitions
 
-- none
+One of the following, to select the device:
+
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0PLUS`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33`
 
 #### Compiler options
 
 - `-std=c++20` or higher for C++ sources
 
+#### Linker scripts
+
+Pass to the linker the memory map of the emulated board, followed by the
+common sections, both from `linker-scripts/`:
+
+- `mem-mps2-an385.ld`, `mem-mps2-an386.ld`, `mem-mps2-an500.ld`, or
+  `mem-mps2-an505.ld`;
+- `sections-flash.ld`.
+
 #### Dependencies
 
-- none
+- the µOS++ IIIe Cortex-M port,
+  `@micro-os-plus/micro-os-plus-iii-cortexm`
+  (the CMake target `micro-os-plus::iii-architecture-cortexm`);
+- the Arm CMSIS Core headers, `@xpack-3rd-party/arm-cmsis-core`
+  (the CMake target `xpack-3rd-party::arm-cmsis-core-cortex-m`).
 
 #### CMake
 
-To integrate the **micro-os-plus-iii-devices-qemu-cortexm-xpack** source library
+To integrate the **micro-os-plus-iii-devices-qemu-cortexm** source library
 into a CMake application,
-add the test folders to the build:
+add this folder to the build:
 
 ```cmake
-add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack")
+add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm")
 ```
 
 The result is an interface library that can be added as an application
@@ -171,7 +204,7 @@ dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
 
-  ...
+  micro-os-plus::iii-device-qemu-cortexm
 )
 ```
 
