@@ -9,4 +9,15 @@ project; the rules common to all projects are generated into
 `CLAUDE.md` and are changed in the `npm-packages-helper` templates.
 Where a rule here contradicts `CLAUDE.md`, the rule here applies.
 
-<!-- TODO: add more content -->
+## Project overview
+
+The package holds the support code of the Cortex-M devices emulated by
+QEMU: startup code, vectors, and linker scripts. It is a submodule of
+the µOS++ IIIe Suite (`targets/devices/qemu-cortexm`); the rules of the
+suite are in its `.claude/project.md`.
+
+- The CMake target is `micro-os-plus::iii-device-qemu-cortexm`,
+  generated from `xcdl-package.jsonc`.
+- The package is used by the `qemu-cortex-*` platforms of `rtos/tests`
+  in the suite, which select the device with a
+  `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_*` macro and a `mem-*.ld` script.

@@ -17,4 +17,9 @@ Documents, Breaking Changes, Documentation Updates, and Paths
 A skill folder may also have its own `project.md`, for the rules of that
 skill only; it takes precedence over this file.
 
-<!-- TODO: add more content -->
+## Tests
+
+This overrides the default.
+
+- The package has no tests of its own; a change is checked by running
+  the QEMU configurations of `rtos/tests`, with this package linked.
