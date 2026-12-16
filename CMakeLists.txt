@@ -44,7 +44,7 @@ endif ()
 if (CMAKE_VERSION VERSION_LESS 3.20)
   message (
     FATAL_ERROR
-      "micro-os-plus-micro-os-plus-iii-devices-qemu-cortexm requires CMake 3.20 or later;"
+      "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm requires CMake 3.20 or later;"
       "found ${CMAKE_VERSION}"
   )
 endif ()
@@ -89,7 +89,7 @@ target_include_directories (
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortexm-public-interface
   INTERFACE "micro-os-plus-iii-architecture-cortexm-public-interface"
-            "xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface"
+            "xpack-3rd-party-arm-cmsis-core-cortexm-public-interface"
 )
 
 # The private part: the sources, and the definitions used only to compile
@@ -121,7 +121,7 @@ target_link_libraries (
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortexm-interface
   INTERFACE "micro-os-plus::iii-architecture-cortexm"
-            "xpack-3rd-party::arm-cmsis-core-cortex-m"
+            "xpack-3rd-party::arm-cmsis-core-cortexm"
 )
 
 if (COMMAND xpack_display_target_lists)

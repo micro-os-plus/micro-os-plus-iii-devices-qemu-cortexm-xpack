@@ -119,7 +119,7 @@ emulated by QEMU (Cortex-M0, M0+, M3, M4, M7, and M33).
 
 Version 2.0.0 depends on the CMake targets
 `micro-os-plus::iii-architecture-cortexm` (the Cortex-M port 2.0.0) and
-`xpack-3rd-party::arm-cmsis-core-cortex-m`, which the project must
+`xpack-3rd-party::arm-cmsis-core-cortexm`, which the project must
 provide. The `micro-os-plus::iii-device-qemu-cortexm` target of this
 package is unchanged.
 
@@ -183,10 +183,10 @@ common sections, both from `linker-scripts/`:
 #### Dependencies
 
 - the µOS++ IIIe Cortex-M port,
-  `@micro-os-plus/micro-os-plus-iii-cortexm`
+  `@micro-os-plus/micro-os-plus-iii-architecture-cortexm`
   (the CMake target `micro-os-plus::iii-architecture-cortexm`);
 - the Arm CMSIS Core headers, `@xpack-3rd-party/arm-cmsis-core`
-  (the CMake target `xpack-3rd-party::arm-cmsis-core-cortex-m`).
+  (the CMake target `xpack-3rd-party::arm-cmsis-core-cortexm`).
 
 #### CMake
 
