@@ -6,8 +6,18 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-17
+
+- ac2ca76 top-templates.json: set the permalink name
+- d10a601 regenerate top commons
+- 62e911c fix the names of the dependencies
+- 0346588 regenerate top commons
+
 ## 2026-12-16
 
+- 80c0739 CHANGELOG: fix the issues link
+- 6617b33 CHANGELOG: update
+- d78d336 regenerate top commons
 - d0bc148 prepare the next release
 - 3a97c20 regenerate top commons
 - b4ec6d4 cmake template: put message() on its own line
