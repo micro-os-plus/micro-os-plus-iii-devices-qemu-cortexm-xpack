@@ -1,6 +1,6 @@
 {
   "descriptiveName": "µOS++ IIIe QEMU Cortex-M Devices",
-  "permalinkName": "micro-os-plus-iii-devices-qemu-cortexm",
+  "permalinkName": "micro-os-plus-iii-devices-qemu-cortexm-xpack",
   "preferredName": "µOS++ IIIe QEMU Cortex-M Devices",
   "githubActionsNodeVersions": [
     "24"
