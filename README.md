@@ -2,7 +2,7 @@
 [![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/tags/)
 [![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/blob/xpack/LICENSE)
 
-# A source code library with QEMU Cortex-M support for µOS++ IIIe (an xpm/npm package)
+# A source code library with the µOS++ IIIe QEMU Cortex-M devices (an xpm/npm package)
 
 This project provides the support code for Cortex-M devices emulated by QEMU, like startup code, linker scripts, etc.
 

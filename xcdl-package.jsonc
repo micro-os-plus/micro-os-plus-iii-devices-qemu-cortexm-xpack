@@ -7,7 +7,7 @@
   "cdlComponents": [
     {
       "id": "micro-os-plus.iii.device.qemu-cortexm",
-      "display": "QEMU Cortex-M devices",
+      "display": "µOS++ IIIe QEMU Cortex-M devices",
       "description": "The QEMU Cortex-M devices definitions",
       "publicIncludeFolders": [
         "include"
