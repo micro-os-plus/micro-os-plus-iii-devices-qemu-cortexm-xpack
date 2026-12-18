@@ -58,15 +58,21 @@ extern "C"
 #pragma GCC diagnostic ignored "-Wundef"
 #pragma GCC diagnostic ignored "-Warith-conversion"
 
+  // The definitions for the Cortex-M3, M4, M7, M33, and M55 match the feature
+  // registers of the cores emulated by QEMU 9.2.4 (CPUID, MPU_TYPE, SAU_TYPE,
+  // CLIDR, MVFR0, ID_ISAR3, and ID_DFR0), except __NVIC_PRIO_BITS. QEMU
+  // implements all the 8 priority bits; the 4 bits are a deliberate choice, the
+  // same as for many physical devices.
+
 #if defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0)
 
 #define __CM0_REV 0x0000U /*!< Core revision r0p0 */
 #define __MPU_PRESENT 0U /*!< MPU not present */
-#define __NVIC_PRIO_BITS 4U /*!< Uses 4 Bits for the Priority Levels */
+// Armv6-M implements only the 2 upper bits.
+#define __NVIC_PRIO_BITS 2U /*!< Uses 2 Bits for the Priority Levels */
 #define __Vendor_SysTickConfig \
   0U /*!< Set to 1 if different SysTick Config is used  */
 #define __FPU_PRESENT 0U /*!< FPU not present */
-#define __CORTEX_SC 0U
 
 #include "core_cm0.h"
 
@@ -74,7 +80,9 @@ extern "C"
 
 #define __CM0PLUS_REV 0x0000U /*!< Core revision r0p0 */
 #define __MPU_PRESENT 0U /*!< MPU not present */
-#define __NVIC_PRIO_BITS 4U /*!< Uses 4 Bits for the Priority Levels */
+#define __VTOR_PRESENT 0U /*!< VTOR not present */
+// Armv6-M implements only the 2 upper bits.
+#define __NVIC_PRIO_BITS 2U /*!< Uses 2 Bits for the Priority Levels */
 #define __Vendor_SysTickConfig \
   0U /*!< Set to 1 if different SysTick Config is used  */
 #define __FPU_PRESENT 0U /*!< FPU not present */
@@ -83,8 +91,9 @@ extern "C"
 
 #elif defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3)
 
-#define __CM3_REV 0x0000U /*!< Core revision r0p0 */
+#define __CM3_REV 0x0001U /*!< Core revision r0p1 */
 #define __MPU_PRESENT 1U /*!< MPU present */
+#define __VTOR_PRESENT 1U /*!< VTOR present */
 #define __NVIC_PRIO_BITS 4U /*!< Uses 4 Bits for the Priority Levels */
 #define __Vendor_SysTickConfig \
   0U /*!< Set to 1 if different SysTick Config is used  */
@@ -96,6 +105,7 @@ extern "C"
 
 #define __CM4_REV 0x0000U /*!< Core revision r0p0 */
 #define __MPU_PRESENT 1U /*!< MPU present */
+#define __VTOR_PRESENT 1U /*!< VTOR present */
 #define __NVIC_PRIO_BITS 4U /*!< Uses 4 Bits for the Priority Levels */
 #define __Vendor_SysTickConfig \
   0U /*!< Set to 1 if different SysTick Config is used  */
@@ -105,25 +115,26 @@ extern "C"
 
 #elif defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7)
 
-#define __CM7_REV 0x0000U /*!< Core revision r0p0 */
+#define __CM7_REV 0x0102U /*!< Core revision r1p2 */
 #define __MPU_PRESENT 1U /*!< MPU present */
+#define __VTOR_PRESENT 1U /*!< VTOR present */
 #define __NVIC_PRIO_BITS 4U /*!< Uses 4 Bits for the Priority Levels */
 #define __Vendor_SysTickConfig \
   0U /*!< Set to 1 if different SysTick Config is used  */
 #define __FPU_PRESENT 1U /*!< FPU present */
 
-#define __ICACHE_PRESENT 1U
-#define __DCACHE_PRESENT 1U
+// QEMU does not emulate the caches and the tightly coupled memories.
+#define __ICACHE_PRESENT 0U
+#define __DCACHE_PRESENT 0U
+#define __DTCM_PRESENT 0U
 
 #include "core_cm7.h"
 
 #elif defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33)
 
-// The __NVIC_PRIO_BITS might be 8 for QEMU.
-
 /* --------  Configuration of Core Peripherals  ----------------------------------- */
-#define __CM33_REV 0x0000U /* Core revision r0p1 */
-#define __SAUREGION_PRESENT 0U /* SAU regions present */
+#define __CM33_REV 0x0003U /* Core revision r0p3 */
+#define __SAUREGION_PRESENT 1U /* SAU regions present */
 #define __MPU_PRESENT 1U /* MPU present */
 #define __VTOR_PRESENT 1U /* VTOR present */
 #define __NVIC_PRIO_BITS 4U /* Number of Bits used for Priority Levels */
