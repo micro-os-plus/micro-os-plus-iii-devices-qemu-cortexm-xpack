@@ -134,6 +134,26 @@ extern "C"
 
 #include "core_cm33.h" /* Processor and core peripherals */
 
+#elif defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55)
+
+#define __CM55_REV 0x0001U /* Core revision r0p1 */
+#define __SAUREGION_PRESENT 1U /* SAU regions present */
+#define __MPU_PRESENT 1U /* MPU present */
+#define __VTOR_PRESENT 1U /* VTOR present */
+#define __NVIC_PRIO_BITS 4U /* Number of Bits used for Priority Levels */
+#define __Vendor_SysTickConfig \
+  0U /* Set to 1 if different SysTick Config is used */
+#define __FPU_PRESENT 1U /* FPU present */
+#define __FPU_DP 1U /* Double precision FPU */
+#define __DSP_PRESENT 1U /* DSP extension present */
+
+// QEMU does not emulate the caches and the performance monitoring unit.
+#define __ICACHE_PRESENT 0U
+#define __DCACHE_PRESENT 0U
+#define __PMU_PRESENT 0U
+
+#include "core_cm55.h" /* Processor and core peripherals */
+
 #else
 #error "Device not supported"
 #endif

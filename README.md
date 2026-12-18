@@ -113,7 +113,7 @@ into `xpack`.
 
 The package provides the startup code, the interrupt vectors, the
 exception handlers, and the linker scripts of the Cortex-M devices
-emulated by QEMU (Cortex-M0, M0+, M3, M4, M7, and M33).
+emulated by QEMU (Cortex-M0, M0+, M3, M4, M7, M33, and M55).
 
 ### Upgrading from 1.x
 
@@ -166,6 +166,7 @@ One of the following, to select the device:
 - `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4`
 - `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7`
 - `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55`
 
 #### Compiler options
 
@@ -176,8 +177,8 @@ One of the following, to select the device:
 Pass to the linker the memory map of the emulated board, followed by the
 common sections, both from `linker-scripts/`:
 
-- `mem-mps2-an385.ld`, `mem-mps2-an386.ld`, `mem-mps2-an500.ld`, or
-  `mem-mps2-an505.ld`;
+- `mem-mps2-an385.ld`, `mem-mps2-an386.ld`, `mem-mps2-an500.ld`,
+  `mem-mps2-an505.ld`, or `mem-mps3-an547.ld`;
 - `sections-flash.ld`.
 
 #### Dependencies
