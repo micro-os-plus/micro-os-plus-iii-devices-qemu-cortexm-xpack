@@ -63,6 +63,8 @@ extern "C"
   // CLIDR, MVFR0, ID_ISAR3, and ID_DFR0), except __NVIC_PRIO_BITS. QEMU
   // implements all the 8 priority bits; the 4 bits are a deliberate choice, the
   // same as for many physical devices.
+  // Those for the Cortex-M85, which is not emulated by QEMU 9.2.4, match the
+  // sources of QEMU 11.2 (target/arm/tcg/cpu-v7m.c).
 
 #if defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0)
 
@@ -164,6 +166,27 @@ extern "C"
 #define __PMU_PRESENT 0U
 
 #include "core_cm55.h" /* Processor and core peripherals */
+
+#elif defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M85)
+
+#define __CM85_REV 0x0101U /* Core revision r1p1 */
+#define __SAUREGION_PRESENT 1U /* SAU regions present */
+#define __MPU_PRESENT 1U /* MPU present */
+#define __VTOR_PRESENT 1U /* VTOR present */
+#define __NVIC_PRIO_BITS 4U /* Number of Bits used for Priority Levels */
+#define __Vendor_SysTickConfig \
+  0U /* Set to 1 if different SysTick Config is used */
+#define __FPU_PRESENT 1U /* FPU present */
+#define __FPU_DP 1U /* Double precision FPU */
+#define __DSP_PRESENT 1U /* DSP extension present */
+
+// QEMU does not emulate the caches and the performance monitoring unit.
+#define __ICACHE_PRESENT 0U
+#define __DCACHE_PRESENT 0U
+#define __PMU_PRESENT 0U
+
+// Requires CMSIS 5.9.0, or later.
+#include "core_cm85.h" /* Processor and core peripherals */
 
 #else
 #error "Device not supported"

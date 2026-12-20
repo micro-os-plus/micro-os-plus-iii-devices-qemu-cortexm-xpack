@@ -113,7 +113,7 @@ into `xpack`.
 
 The package provides the startup code, the interrupt vectors, the
 exception handlers, and the linker scripts of the Cortex-M devices
-emulated by QEMU (Cortex-M0, M0+, M3, M4, M7, M33, and M55).
+emulated by QEMU (Cortex-M0, M0+, M3, M4, M7, M33, M55, and M85).
 
 ### Upgrading from 1.x
 
@@ -167,10 +167,12 @@ One of the following, to select the device:
 - `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7`
 - `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33`
 - `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55`
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M85`
 
 #### Compiler options
 
 - `-std=c++20` or higher for C++ sources
+- `-mcpu=cortex-m85`, for the Cortex-M85, is not known to GCC 12 and earlier
 
 #### Linker scripts
 
@@ -178,7 +180,7 @@ Pass to the linker the memory map of the emulated board, followed by the
 common sections, both from `linker-scripts/`:
 
 - `mem-mps2-an385.ld`, `mem-mps2-an386.ld`, `mem-mps2-an500.ld`,
-  `mem-mps2-an505.ld`, or `mem-mps3-an547.ld`;
+  `mem-mps2-an505.ld`, `mem-mps3-an547.ld`, or `mem-mps3-an555.ld`;
 - `sections-flash.ld`.
 
 #### Dependencies
@@ -187,7 +189,8 @@ common sections, both from `linker-scripts/`:
   `@micro-os-plus/micro-os-plus-iii-architecture-cortexm`
   (the CMake target `micro-os-plus::iii-architecture-cortexm`);
 - the Arm CMSIS Core headers, `@xpack-3rd-party/arm-cmsis-core`
-  (the CMake target `xpack-3rd-party::arm-cmsis-core-cortexm`).
+  (the CMake target `xpack-3rd-party::arm-cmsis-core-cortexm`); the
+  Cortex-M85 requires CMSIS 5.9.0 or later, which provides `core_cm85.h`.
 
 #### CMake
 
@@ -215,7 +218,8 @@ target_link_libraries(your-target PRIVATE
 
 ### Known problems
 
-- none
+- the Cortex-M85 requires the `mps3-an555` machine, available in QEMU 11.2 or
+  later; the tests do not have a platform for it yet
 
 ## License
 
