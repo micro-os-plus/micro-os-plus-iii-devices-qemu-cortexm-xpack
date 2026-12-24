@@ -6,8 +6,21 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-20
+
+- 3762a34 #2: add the Cortex-M85 device
+
+## 2026-12-19
+
+- cfc5630 cmsis_device.h: match the cores emulated by QEMU
+- d45fc41 #1: add the Cortex-M55 device
+
 ## 2026-12-17
 
+- ceabef5 README-MAINTAINER.md: use npm run npm-pack
+- 193d85c align the description and the component names
+- 3e127b9 2.0.0
+- 4418aca prepare v2.0.0
 - ac2ca76 top-templates.json: set the permalink name
 - d10a601 regenerate top commons
 - 62e911c fix the names of the dependencies
