@@ -42,3 +42,6 @@ MEMORY
   FLASH (rx) : ORIGIN = 0x10000000, LENGTH = 4M
   RAM (xrw) : ORIGIN = 0x38000000, LENGTH = 4M
 }
+
+/* The vectors are at the beginning of the flash. */
+REGION_ALIAS ("VECTORS", FLASH)

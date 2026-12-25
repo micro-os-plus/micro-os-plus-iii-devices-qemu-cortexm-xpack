@@ -55,7 +55,8 @@ SECTIONS
 {
     /*
      * For Cortex-M devices, the beginning of the startup code is stored in
-     * the .isr_vector section, which goes to FLASH.
+     * the .isr_vector section, which goes to VECTORS, a region which the
+     * memory scripts define, usually as an alias of FLASH.
      */
     .isr_vector : ALIGN(4)
     {
@@ -74,7 +75,7 @@ SECTIONS
          */
         *(.after_vectors .after_vectors.*)	/* Startup code and ISR */
 
-    } >FLASH
+    } >VECTORS
 
     .inits : ALIGN(4)
     {

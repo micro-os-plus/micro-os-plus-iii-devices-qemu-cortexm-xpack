@@ -183,6 +183,12 @@ common sections, both from `linker-scripts/`:
   `mem-mps2-an505.ld`, `mem-mps3-an547.ld`, or `mem-mps3-an555.ld`;
 - `sections-flash.ld`.
 
+The vector table is placed in the `VECTORS` region, which each memory map
+defines: an alias of `FLASH` for the MPS2 boards, and the ITCM for the
+MPS3 ones, whose code is in the SRAM. An application with its own memory
+map must define this region too, for example with
+`REGION_ALIAS ("VECTORS", FLASH)`.
+
 #### Dependencies
 
 - the µOS++ IIIe Cortex-M port,

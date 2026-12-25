@@ -27,3 +27,6 @@ MEMORY
   RAM (xrw) : ORIGIN = 0x20000000, LENGTH = 4M
 }
 
+/* The vectors are at the beginning of the flash. */
+REGION_ALIAS ("VECTORS", FLASH)
+
