@@ -25,12 +25,7 @@
       ],
       "implementedInterfaces": [
         "micro-os-plus.device"
-      ],
-      "generatedFile": {
-        "type": "c-header",
-        "filePath": "{{buildFolderPath}}/generated/include/micro-os-plus/device-defines.h"
-      }
-      // "defaultDefine": "MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM_ENABLED",
+      ]
     }
   ]
 }
