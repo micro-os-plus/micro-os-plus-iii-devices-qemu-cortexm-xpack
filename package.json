@@ -62,7 +62,7 @@
       "xpm-deep-clean": "del-cli xpacks",
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\"",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\" --quiet",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs",
       "clang-format": "node maintenance/scripts/clang-format.mjs",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs"
