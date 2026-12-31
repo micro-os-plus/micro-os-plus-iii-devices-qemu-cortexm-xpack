@@ -21,6 +21,15 @@
 #
 # ~~~
 # target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m0)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m0plus)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m3)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m4)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m7)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m23)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m33)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m55)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m85)
 # ~~~
 
 # -----------------------------------------------------------------------------
@@ -84,6 +93,11 @@ add_library (
 
 target_include_directories (
   micro-os-plus-iii-device-qemu-cortexm-public-interface INTERFACE "include"
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortexm-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM"
 )
 
 target_link_libraries (
@@ -153,6 +167,728 @@ add_library (
 message (
   VERBOSE
   "> micro-os-plus::iii-device-qemu-cortexm -> micro-os-plus-iii-device-qemu-cortexm-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M0 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m0-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m0-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m0-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m0-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m0-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m0-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m0-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m0-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m0-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m0-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m0-private-interface
+  )
+  xpack_display_target_lists (micro-os-plus-iii-device-qemu-cortex-m0-interface)
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m0 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m0-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m0 -> micro-os-plus-iii-device-qemu-cortex-m0-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M0+ core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0PLUS"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m0plus-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m0plus-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m0plus-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m0plus ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m0plus-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m0plus -> micro-os-plus-iii-device-qemu-cortex-m0plus-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M3 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m3-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m3-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m3-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m3-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m3-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m3-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m3-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m3-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m3-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m3-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m3-private-interface
+  )
+  xpack_display_target_lists (micro-os-plus-iii-device-qemu-cortex-m3-interface)
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m3 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m3-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m3 -> micro-os-plus-iii-device-qemu-cortex-m3-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M4 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m4-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m4-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m4-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m4-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m4-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m4-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m4-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m4-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m4-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m4-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m4-private-interface
+  )
+  xpack_display_target_lists (micro-os-plus-iii-device-qemu-cortex-m4-interface)
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m4 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m4-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m4 -> micro-os-plus-iii-device-qemu-cortex-m4-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M7 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m7-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m7-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m7-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m7-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m7-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m7-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m7-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m7-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m7-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m7-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m7-private-interface
+  )
+  xpack_display_target_lists (micro-os-plus-iii-device-qemu-cortex-m7-interface)
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m7 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m7-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m7 -> micro-os-plus-iii-device-qemu-cortex-m7-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M23 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m23-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m23-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M23"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m23-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m23-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m23-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m23-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m23-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m23-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m23-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m23-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m23-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m23-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m23 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m23-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m23 -> micro-os-plus-iii-device-qemu-cortex-m23-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M33 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m33-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m33-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m33-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m33-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m33-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m33-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m33-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m33-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m33-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m33-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m33-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m33-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m33 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m33-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m33 -> micro-os-plus-iii-device-qemu-cortex-m33-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M55 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m55-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m55-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m55-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m55-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m55-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m55-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m55-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m55-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m55-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m55-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m55-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m55-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m55 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m55-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m55 -> micro-os-plus-iii-device-qemu-cortex-m55-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The Cortex-M85 core.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m85-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_compile_definitions (
+  micro-os-plus-iii-device-qemu-cortex-m85-public-interface
+  INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M85"
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m85-public-interface
+  INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m85-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortex-m85-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m85-interface
+  INTERFACE micro-os-plus-iii-device-qemu-cortex-m85-public-interface
+            micro-os-plus-iii-device-qemu-cortex-m85-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortex-m85-interface
+  INTERFACE "micro-os-plus::iii-device-qemu-cortexm"
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m85-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m85-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortex-m85-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m85 ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m85-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::iii-device-qemu-cortex-m85 -> micro-os-plus-iii-device-qemu-cortex-m85-interface"
 )
 
 # -----------------------------------------------------------------------------

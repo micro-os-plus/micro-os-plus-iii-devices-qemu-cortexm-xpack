@@ -18,6 +18,9 @@
         "src/vectors-cortexm.c",
         "src/exception-handlers.cpp"
       ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM"
+      ],
       "$comment": "Clarify how to use the device definition, known in the platform",
       "dependencies": [
         "micro-os-plus.iii.architecture.cortexm",
@@ -25,6 +28,114 @@
       ],
       "implementedInterfaces": [
         "micro-os-plus.device"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m0",
+      "display": "Cortex-M0",
+      "description": "The Cortex-M0 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m0plus",
+      "display": "Cortex-M0+",
+      "description": "The Cortex-M0+ core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0PLUS"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m3",
+      "display": "Cortex-M3",
+      "description": "The Cortex-M3 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m4",
+      "display": "Cortex-M4",
+      "description": "The Cortex-M4 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m7",
+      "display": "Cortex-M7",
+      "description": "The Cortex-M7 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m23",
+      "display": "Cortex-M23",
+      "description": "The Cortex-M23 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M23"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m33",
+      "display": "Cortex-M33",
+      "description": "The Cortex-M33 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m55",
+      "display": "Cortex-M55",
+      "description": "The Cortex-M55 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortex.m85",
+      "display": "Cortex-M85",
+      "description": "The Cortex-M85 core",
+      "publicDefines": [
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M85"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
       ]
     }
   ]
