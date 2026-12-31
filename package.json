@@ -65,7 +65,14 @@
       "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\" --quiet",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs",
       "clang-format": "node maintenance/scripts/clang-format.mjs",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs"
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
+      "update-and-format": [
+        "npm run generate-top-commons",
+        "xpm run xcdl-export",
+        "xpm run cmake-format",
+        "xpm run clang-format",
+        "xpm run jsonc-format"
+      ]
     }
   },
   "engines": {

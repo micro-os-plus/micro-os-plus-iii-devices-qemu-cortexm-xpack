@@ -33,7 +33,7 @@ under "Probes" in `project.md`.
 ## Generated Files
 
 - The top-level `CMakeLists.txt` and `meson.build` are generated from
-  `xcdl-package.jsonc` with `npm run xcdl-export`; they are never
+  `xcdl-package.jsonc` with `xpm run xcdl-export`; they are never
   edited by hand (see the `xcdl` skill).
 - The top-level common files, including the skills in
   `.github/skills/` (except `project.md`, the `project.md` files of the
