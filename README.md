@@ -182,12 +182,29 @@ known to GCC 12 and earlier.
 
 #### Linker scripts
 
-Pass to the linker the memory map of the emulated board, followed by the
-common sections, both from `linker-scripts/`:
+Link the memory map of the emulated board, followed by the sections of
+the Cortex-M architecture package:
 
-- `mem-mps2-an385.ld`, `mem-mps2-an386.ld`, `mem-mps2-an500.ld`,
-  `mem-mps2-an505.ld`, `mem-mps3-an547.ld`, or `mem-mps3-an555.ld`;
-- `sections-flash.ld`.
+- `micro-os-plus::iii-device-qemu-cortexm-linker-memory-<machine>`, with
+  `<machine>` one of `mps2-an385`, `mps2-an386`, `mps2-an500`,
+  `mps2-an505`, `mps3-an547`, or `mps3-an555`;
+- `micro-os-plus::iii-architecture-cortexm-linker-sections`.
+
+**The order is important:** list the memory map before the sections, for
+example in `target_link_libraries()`, or in the XCDL `dependencies`:
+
+```cmake
+target_link_libraries(your-target PRIVATE
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an386  # First.
+  micro-os-plus::iii-architecture-cortexm-linker-sections          # Second.
+)
+```
+
+For the other ways of achieving the order, and those which fail, see
+"Linker scripts" in the `README.md` of the Cortex-M architecture package.
+
+The `linker-scripts/sections-flash.ld` file of this package is kept for
+the applications which pass the scripts to the linker themselves.
 
 The vector table is placed in the `VECTORS` region, which each memory map
 defines: an alias of `FLASH` for the MPS2 boards, and the ITCM for the

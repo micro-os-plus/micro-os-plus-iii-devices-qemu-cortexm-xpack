@@ -271,6 +271,54 @@
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps2-an385",
+      "display": "QEMU mps2-an385 memory map",
+      "description": "The memory map of the QEMU mps2-an385 machine",
+      "publicLinkerScripts": [
+        "linker-scripts/mem-mps2-an385.ld"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps2-an386",
+      "display": "QEMU mps2-an386 memory map",
+      "description": "The memory map of the QEMU mps2-an386 machine",
+      "publicLinkerScripts": [
+        "linker-scripts/mem-mps2-an386.ld"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps2-an500",
+      "display": "QEMU mps2-an500 memory map",
+      "description": "The memory map of the QEMU mps2-an500 machine",
+      "publicLinkerScripts": [
+        "linker-scripts/mem-mps2-an500.ld"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps2-an505",
+      "display": "QEMU mps2-an505 memory map",
+      "description": "The memory map of the QEMU mps2-an505 machine",
+      "publicLinkerScripts": [
+        "linker-scripts/mem-mps2-an505.ld"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps3-an547",
+      "display": "QEMU mps3-an547 memory map",
+      "description": "The memory map of the QEMU mps3-an547 machine",
+      "publicLinkerScripts": [
+        "linker-scripts/mem-mps3-an547.ld"
+      ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps3-an555",
+      "display": "QEMU mps3-an555 memory map",
+      "description": "The memory map of the QEMU mps3-an555 machine",
+      "publicLinkerScripts": [
+        "linker-scripts/mem-mps3-an555.ld"
+      ]
     }
   ]
 }

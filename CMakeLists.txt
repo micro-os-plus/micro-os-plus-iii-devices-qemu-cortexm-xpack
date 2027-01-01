@@ -21,6 +21,12 @@
 #
 # ~~~
 # target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an385)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an386)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an500)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an505)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an547)
+# target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an555)
 # target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m0)
 # target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m0plus)
 # target_link_libraries(your-target PUBLIC micro-os-plus::iii-device-qemu-cortex-m3)
@@ -149,7 +155,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -160,13 +166,611 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-public ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-public -> micro-os-plus-iii-device-qemu-cortexm-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortexm ALIAS
   micro-os-plus-iii-device-qemu-cortexm-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortexm -> micro-os-plus-iii-device-qemu-cortexm-interface"
+  "a> micro-os-plus::iii-device-qemu-cortexm -> micro-os-plus-iii-device-qemu-cortexm-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The memory map of the QEMU mps2-an385 machine.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The linker scripts, in the order in which the linker reads them.
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface
+  INTERFACE
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an385.ld"
+)
+
+# Relink the consumers when a script changes; only the Ninja and the Makefile
+# generators support this.
+set_property (
+  TARGET
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface
+  APPEND
+  PROPERTY INTERFACE_LINK_DEPENDS
+           "${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an385.ld"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-private-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-interface
+  INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-interface
+  INTERFACE
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Aliases.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an385-public
+  ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an385-public -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-public-interface"
+)
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an385 ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an385 -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an385-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The memory map of the QEMU mps2-an386 machine.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The linker scripts, in the order in which the linker reads them.
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface
+  INTERFACE
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an386.ld"
+)
+
+# Relink the consumers when a script changes; only the Ninja and the Makefile
+# generators support this.
+set_property (
+  TARGET
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface
+  APPEND
+  PROPERTY INTERFACE_LINK_DEPENDS
+           "${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an386.ld"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-private-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-interface
+  INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-interface
+  INTERFACE
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Aliases.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an386-public
+  ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an386-public -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-public-interface"
+)
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an386 ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an386 -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an386-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The memory map of the QEMU mps2-an500 machine.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The linker scripts, in the order in which the linker reads them.
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface
+  INTERFACE
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an500.ld"
+)
+
+# Relink the consumers when a script changes; only the Ninja and the Makefile
+# generators support this.
+set_property (
+  TARGET
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface
+  APPEND
+  PROPERTY INTERFACE_LINK_DEPENDS
+           "${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an500.ld"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-private-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-interface
+  INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-interface
+  INTERFACE
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Aliases.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an500-public
+  ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an500-public -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-public-interface"
+)
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an500 ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an500 -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an500-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The memory map of the QEMU mps2-an505 machine.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The linker scripts, in the order in which the linker reads them.
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface
+  INTERFACE
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an505.ld"
+)
+
+# Relink the consumers when a script changes; only the Ninja and the Makefile
+# generators support this.
+set_property (
+  TARGET
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface
+  APPEND
+  PROPERTY INTERFACE_LINK_DEPENDS
+           "${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps2-an505.ld"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-private-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-interface
+  INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-interface
+  INTERFACE
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Aliases.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an505-public
+  ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an505-public -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-public-interface"
+)
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an505 ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps2-an505 -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps2-an505-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The memory map of the QEMU mps3-an547 machine.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The linker scripts, in the order in which the linker reads them.
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface
+  INTERFACE
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps3-an547.ld"
+)
+
+# Relink the consumers when a script changes; only the Ninja and the Makefile
+# generators support this.
+set_property (
+  TARGET
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface
+  APPEND
+  PROPERTY INTERFACE_LINK_DEPENDS
+           "${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps3-an547.ld"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-private-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-interface
+  INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-interface
+  INTERFACE
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Aliases.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an547-public
+  ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an547-public -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-public-interface"
+)
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an547 ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an547 -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an547-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The memory map of the QEMU mps3-an555 machine.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The linker scripts, in the order in which the linker reads them.
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface
+  INTERFACE
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps3-an555.ld"
+)
+
+# Relink the consumers when a script changes; only the Ninja and the Makefile
+# generators support this.
+set_property (
+  TARGET
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface
+  APPEND
+  PROPERTY INTERFACE_LINK_DEPENDS
+           "${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem-mps3-an555.ld"
+)
+
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-private-interface
+  INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-interface
+  INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-interface
+  INTERFACE
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-private-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-interface
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+# Aliases.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an555-public
+  ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an555-public -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-public-interface"
+)
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an555 ALIAS
+  micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortexm-linker-memory-mps3-an555 -> micro-os-plus-iii-device-qemu-cortexm-linker-memory-mps3-an555-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -238,7 +842,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -249,13 +853,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m0-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m0-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m0-public -> micro-os-plus-iii-device-qemu-cortex-m0-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m0 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m0-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m0 -> micro-os-plus-iii-device-qemu-cortex-m0-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m0 -> micro-os-plus-iii-device-qemu-cortex-m0-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -330,7 +944,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -341,13 +955,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m0plus-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m0plus-public -> micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m0plus ALIAS
   micro-os-plus-iii-device-qemu-cortex-m0plus-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m0plus -> micro-os-plus-iii-device-qemu-cortex-m0plus-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m0plus -> micro-os-plus-iii-device-qemu-cortex-m0plus-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -419,7 +1043,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -430,13 +1054,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m3-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m3-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m3-public -> micro-os-plus-iii-device-qemu-cortex-m3-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m3 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m3-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m3 -> micro-os-plus-iii-device-qemu-cortex-m3-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m3 -> micro-os-plus-iii-device-qemu-cortex-m3-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -508,7 +1142,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -519,13 +1153,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m4-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m4-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m4-public -> micro-os-plus-iii-device-qemu-cortex-m4-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m4 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m4-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m4 -> micro-os-plus-iii-device-qemu-cortex-m4-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m4 -> micro-os-plus-iii-device-qemu-cortex-m4-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -597,7 +1241,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -608,13 +1252,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m7-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m7-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m7-public -> micro-os-plus-iii-device-qemu-cortex-m7-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m7 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m7-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m7 -> micro-os-plus-iii-device-qemu-cortex-m7-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m7 -> micro-os-plus-iii-device-qemu-cortex-m7-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -688,7 +1342,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -699,13 +1353,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m23-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m23-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m23-public -> micro-os-plus-iii-device-qemu-cortex-m23-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m23 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m23-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m23 -> micro-os-plus-iii-device-qemu-cortex-m23-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m23 -> micro-os-plus-iii-device-qemu-cortex-m23-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -779,7 +1443,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -790,13 +1454,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m33-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m33-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m33-public -> micro-os-plus-iii-device-qemu-cortex-m33-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m33 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m33-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m33 -> micro-os-plus-iii-device-qemu-cortex-m33-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m33 -> micro-os-plus-iii-device-qemu-cortex-m33-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -870,7 +1544,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -881,13 +1555,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m55-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m55-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m55-public -> micro-os-plus-iii-device-qemu-cortex-m55-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m55 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m55-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m55 -> micro-os-plus-iii-device-qemu-cortex-m55-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m55 -> micro-os-plus-iii-device-qemu-cortex-m55-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -961,7 +1645,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -972,13 +1656,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::iii-device-qemu-cortex-m85-public ALIAS
+  micro-os-plus-iii-device-qemu-cortex-m85-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::iii-device-qemu-cortex-m85-public -> micro-os-plus-iii-device-qemu-cortex-m85-public-interface"
+)
+
 add_library (
   micro-os-plus::iii-device-qemu-cortex-m85 ALIAS
   micro-os-plus-iii-device-qemu-cortex-m85-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::iii-device-qemu-cortex-m85 -> micro-os-plus-iii-device-qemu-cortex-m85-interface"
+  "a> micro-os-plus::iii-device-qemu-cortex-m85 -> micro-os-plus-iii-device-qemu-cortex-m85-interface"
 )
 
 # -----------------------------------------------------------------------------
