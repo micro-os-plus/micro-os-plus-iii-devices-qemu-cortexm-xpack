@@ -3,7 +3,7 @@
 # xcdl-package.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
-# Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.
+# Copyright (c) 2021-2027 Liviu Ionescu. All rights reserved.
 #
 # Permission to use, copy, modify, and/or distribute this software for any
 # purpose is hereby granted, under the terms of the MIT license.
@@ -187,6 +187,16 @@ target_compile_definitions (
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0"
 )
 
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m0-public-interface
+  INTERFACE "-mcpu=cortex-m0" "-mthumb" "-mfloat-abi=soft"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m0-public-interface INTERFACE
+  "-mcpu=cortex-m0" "-mthumb" "-mfloat-abi=soft"
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortex-m0-public-interface
   INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
@@ -264,6 +274,16 @@ add_library (
 target_compile_definitions (
   micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0PLUS"
+)
+
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface
+  INTERFACE "-mcpu=cortex-m0plus" "-mthumb" "-mfloat-abi=soft"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m0plus-public-interface INTERFACE
+  "-mcpu=cortex-m0plus" "-mthumb" "-mfloat-abi=soft"
 )
 
 target_link_libraries (
@@ -348,6 +368,16 @@ target_compile_definitions (
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3"
 )
 
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m3-public-interface
+  INTERFACE "-mcpu=cortex-m3" "-mthumb" "-mfloat-abi=soft"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m3-public-interface INTERFACE
+  "-mcpu=cortex-m3" "-mthumb" "-mfloat-abi=soft"
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortex-m3-public-interface
   INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
@@ -425,6 +455,16 @@ add_library (
 target_compile_definitions (
   micro-os-plus-iii-device-qemu-cortex-m4-public-interface
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4"
+)
+
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m4-public-interface
+  INTERFACE "-mcpu=cortex-m4" "-mthumb" "-mfpu=fpv4-sp-d16" "-mfloat-abi=hard"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m4-public-interface INTERFACE
+  "-mcpu=cortex-m4" "-mthumb" "-mfpu=fpv4-sp-d16" "-mfloat-abi=hard"
 )
 
 target_link_libraries (
@@ -506,6 +546,16 @@ target_compile_definitions (
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7"
 )
 
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m7-public-interface
+  INTERFACE "-mcpu=cortex-m7" "-mthumb" "-mfpu=fpv5-d16" "-mfloat-abi=hard"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m7-public-interface INTERFACE
+  "-mcpu=cortex-m7" "-mthumb" "-mfpu=fpv5-d16" "-mfloat-abi=hard"
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortex-m7-public-interface
   INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
@@ -583,6 +633,16 @@ add_library (
 target_compile_definitions (
   micro-os-plus-iii-device-qemu-cortex-m23-public-interface
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M23"
+)
+
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m23-public-interface
+  INTERFACE "-mcpu=cortex-m23" "-mthumb" "-mfloat-abi=soft"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m23-public-interface INTERFACE
+  "-mcpu=cortex-m23" "-mthumb" "-mfloat-abi=soft"
 )
 
 target_link_libraries (
@@ -666,6 +726,16 @@ target_compile_definitions (
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33"
 )
 
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m33-public-interface
+  INTERFACE "-mcpu=cortex-m33" "-mthumb" "-mfpu=fpv5-sp-d16" "-mfloat-abi=hard"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m33-public-interface INTERFACE
+  "-mcpu=cortex-m33" "-mthumb" "-mfpu=fpv5-sp-d16" "-mfloat-abi=hard"
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortex-m33-public-interface
   INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
@@ -747,6 +817,16 @@ target_compile_definitions (
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55"
 )
 
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m55-public-interface
+  INTERFACE "-mcpu=cortex-m55" "-mthumb" "-mfpu=fpv5-d16" "-mfloat-abi=hard"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m55-public-interface INTERFACE
+  "-mcpu=cortex-m55" "-mthumb" "-mfpu=fpv5-d16" "-mfloat-abi=hard"
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-qemu-cortex-m55-public-interface
   INTERFACE "micro-os-plus-iii-device-qemu-cortexm-public-interface"
@@ -826,6 +906,16 @@ add_library (
 target_compile_definitions (
   micro-os-plus-iii-device-qemu-cortex-m85-public-interface
   INTERFACE "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M85"
+)
+
+target_compile_options (
+  micro-os-plus-iii-device-qemu-cortex-m85-public-interface
+  INTERFACE "-mcpu=cortex-m85" "-mthumb" "-mfloat-abi=hard"
+)
+
+target_link_options (
+  micro-os-plus-iii-device-qemu-cortex-m85-public-interface INTERFACE
+  "-mcpu=cortex-m85" "-mthumb" "-mfloat-abi=hard"
 )
 
 target_link_libraries (

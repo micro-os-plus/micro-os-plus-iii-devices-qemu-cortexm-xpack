@@ -174,6 +174,12 @@ One of the following, to select the device:
 - `-std=c++20` or higher for C++ sources
 - `-mcpu=cortex-m85`, for the Cortex-M85, is not known to GCC 12 and earlier
 
+The CMake libraries of the cores set the processor options themselves,
+both to compile and to link, and the consumers do not add them: `soft`
+float for the Cortex-M0, M0+, M3, and M23, and `hard` float for the
+Cortex-M4, M7, M33, M55, and M85. The `-mcpu=cortex-m85` option is not
+known to GCC 12 and earlier.
+
 #### Linker scripts
 
 Pass to the linker the memory map of the emulated board, followed by the

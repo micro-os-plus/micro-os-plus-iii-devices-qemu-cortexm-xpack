@@ -38,6 +38,20 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m0",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ],
+        "linker": [
+          "-mcpu=cortex-m0",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -50,6 +64,20 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0PLUS"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ],
+        "linker": [
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -62,6 +90,20 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ],
+        "linker": [
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -74,6 +116,22 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -86,6 +144,22 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -98,6 +172,20 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M23"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m23",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ],
+        "linker": [
+          "-mcpu=cortex-m23",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -110,6 +198,22 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m33",
+          "-mthumb",
+          "-mfpu=fpv5-sp-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m33",
+          "-mthumb",
+          "-mfpu=fpv5-sp-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -122,6 +226,22 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m55",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m55",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
@@ -134,6 +254,20 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M85"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m85",
+          "-mthumb",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m85",
+          "-mthumb",
+          "-mfloat-abi=hard"
+        ]
+      },
       "dependencies": [
         "micro-os-plus.iii.device.qemu-cortexm"
       ]
